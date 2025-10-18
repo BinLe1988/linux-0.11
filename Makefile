@@ -10,7 +10,7 @@ LD86	=ld86 -0
 AS	=as
 LD	=ld
 LDFLAGS	=-m elf_i386 -Ttext 0 -e startup_32
-CC	=gcc -mcpu=i386 $(RAMDISK)
+CC	=gcc -m32 $(RAMDISK)
 CFLAGS	=-Wall -O2 -fomit-frame-pointer 
 
 CPP	=cpp -nostdinc -Iinclude
@@ -52,7 +52,7 @@ tools/build: tools/build.c
 	-o tools/build tools/build.c
 
 boot/head.o: boot/head.s
-	gcc -I./include -traditional -c boot/head.s
+	gcc -I./include -traditional -m32 -c boot/head.s
 	mv head.o boot/
 
 tools/system:	boot/head.o init/main.o \
